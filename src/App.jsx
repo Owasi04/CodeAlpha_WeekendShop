@@ -1,118 +1,85 @@
-import { useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import {
+  createBrowserRouter,
+  Outlet,
+  RouterProvider,
+  ScrollRestoration,
+  useHref,
+  useNavigate
+} from 'react-router-dom';
+import { HeroUIProvider } from '@heroui/react';
+import Footer from './components/Footer';
+import OrdersModal from './components/modals/OrdersModal';
+import SignOutModal from './components/modals/SignOutModal';
 import Navbar from './components/Navbar';
-import Home from './pages/Home';
-import ProductPage from './pages/ProductPage';
+import ToastViewport from './components/ToastViewport';
+import { AuthProvider } from './context/AuthContext';
+import { CartProvider } from './context/CartContext';
+import { ThemeProvider } from './context/ThemeContext';
+import { UIProvider } from './context/UIContext';
+import AboutPage from './pages/AboutPage';
+import AccountPage from './pages/AccountPage';
 import CartPage from './pages/CartPage';
+import CollectionsPage from './pages/CollectionsPage';
+import ContactPage from './pages/ContactPage';
+import Home from './pages/Home';
 import LoginPage from './pages/LoginPage';
-import RegisterPage from './pages/RegisterPage';
+import NotFoundPage from './pages/NotFoundPage';
 import OrdersPage from './pages/OrdersPage';
+import ProductPage from './pages/ProductPage';
+import RegisterPage from './pages/RegisterPage';
+import ShopPage from './pages/ShopPage';
 
-function loadSavedCart() {
-  try {
-    const raw = localStorage.getItem('cart');
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
-  }
-}
-
-function loadSavedUser() {
-  try {
-    const raw = localStorage.getItem('user');
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
-
-export default function App() {
-  const [cart, setCart] = useState(loadSavedCart);
-  const [user, setUser] = useState(loadSavedUser);
-
-  useEffect(() => {
-    localStorage.setItem('cart', JSON.stringify(cart));
-  }, [cart]);
-
-  function addToCart(product, qty = 1) {
-    setCart((prev) => {
-      const existing = prev.find((item) => item._id === product._id);
-      if (existing) {
-        return prev.map((item) =>
-          item._id === product._id ? { ...item, qty: item.qty + qty } : item
-        );
-      }
-      return [
-        ...prev,
-        {
-          _id: product._id,
-          name: product.name,
-          price: product.price,
-          image: product.image,
-          qty
-        }
-      ];
-    });
-  }
-
-  function updateQty(productId, newQty) {
-    if (newQty <= 0) {
-      removeFromCart(productId);
-      return;
-    }
-    setCart((prev) =>
-      prev.map((item) =>
-        item._id === productId ? { ...item, qty: newQty } : item
-      )
-    );
-  }
-
-  function removeFromCart(productId) {
-    setCart((prev) => prev.filter((item) => item._id !== productId));
-  }
-
-  function clearCart() {
-    setCart([]);
-  }
-
-  function handleAuth(token, userObj) {
-    localStorage.setItem('token', token);
-    localStorage.setItem('user', JSON.stringify(userObj));
-    setUser(userObj);
-  }
-
-  function handleLogout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    setUser(null);
-  }
-
-  const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+function RootLayout() {
+  const navigate = useNavigate();
 
   return (
-    <BrowserRouter>
-      <Navbar cartCount={cartCount} user={user} onLogout={handleLogout} />
-      <main className="container">
-        <Routes>
-          <Route path="/" element={<Home addToCart={addToCart} />} />
-          <Route path="/product/:id" element={<ProductPage addToCart={addToCart} />} />
-          <Route
-            path="/cart"
-            element={
-              <CartPage
-                cart={cart}
-                updateQty={updateQty}
-                removeFromCart={removeFromCart}
-                clearCart={clearCart}
-                user={user}
-              />
-            }
-          />
-          <Route path="/login" element={<LoginPage onAuth={handleAuth} />} />
-          <Route path="/register" element={<RegisterPage onAuth={handleAuth} />} />
-          <Route path="/orders" element={<OrdersPage user={user} />} />
-        </Routes>
-      </main>
-    </BrowserRouter>
+    <HeroUIProvider navigate={navigate} useHref={useHref}>
+      <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors">
+        <Navbar />
+        <main className="flex-1 w-full max-w-[1400px] mx-auto px-3 sm:px-5 lg:px-6 pt-4 sm:pt-5">
+          <Outlet />
+        </main>
+        <Footer />
+        <SignOutModal />
+        <OrdersModal />
+        <ToastViewport />
+        <ScrollRestoration />
+      </div>
+    </HeroUIProvider>
+  );
+}
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <RootLayout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: 'shop', element: <ShopPage /> },
+      { path: 'collections', element: <CollectionsPage /> },
+      { path: 'product/:id', element: <ProductPage /> },
+      { path: 'cart', element: <CartPage /> },
+      { path: 'orders', element: <OrdersPage /> },
+      { path: 'account', element: <AccountPage /> },
+      { path: 'about', element: <AboutPage /> },
+      { path: 'contact', element: <ContactPage /> },
+      { path: 'login', element: <LoginPage /> },
+      { path: 'register', element: <RegisterPage /> },
+      { path: '*', element: <NotFoundPage /> }
+    ]
+  }
+]);
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AuthProvider>
+        <CartProvider>
+          <UIProvider>
+            <RouterProvider router={router} />
+          </UIProvider>
+        </CartProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

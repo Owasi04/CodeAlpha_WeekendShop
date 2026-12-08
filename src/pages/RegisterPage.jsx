@@ -1,11 +1,19 @@
 import { useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { api } from '../api';
+import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-dom';
+import { Button, Card, CardBody, Input } from '@heroui/react';
+import { Eye, EyeOff, Lock, Mail, User as UserIcon } from 'lucide-react';
+import { authApi } from '../api/services';
+import { useAuth } from '../context/AuthContext';
+import { useUI } from '../context/UIContext';
 
-export default function RegisterPage({ onAuth }) {
+export default function RegisterPage() {
+  const { persistAuth } = useAuth();
+  const { notify } = useUI();
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -18,11 +26,9 @@ export default function RegisterPage({ onAuth }) {
     setError('');
     setLoading(true);
     try {
-      const data = await api('/auth/register', {
-        method: 'POST',
-        body: JSON.stringify({ name, email, password })
-      });
-      onAuth(data.token, data.user);
+      const data = await authApi.register({ name, email, password });
+      persistAuth(data.token, data.user);
+      notify(`Account created! Welcome, ${data.user.name}.`);
       navigate(nextPath);
     } catch (err) {
       setError(err.message);
@@ -32,55 +38,93 @@ export default function RegisterPage({ onAuth }) {
   }
 
   return (
-    <div className="auth-box">
-      <h1>Create Account</h1>
-      <form onSubmit={handleSubmit}>
-        <label className="field">
-          <span>Name</span>
-          <input
-            type="text"
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Alex"
-          />
-        </label>
+    <div className="max-w-md mx-auto py-8">
+      <Card shadow="none" className="border border-divider bg-content1">
+        <CardBody className="p-6 sm:p-8 space-y-6">
+          <div className="space-y-1 text-center">
+            <h1 className="font-display text-3xl font-bold text-foreground">Create Account</h1>
+            <p className="text-sm text-default-500">
+              Join Corner Goods to save orders and check out smoothly.
+            </p>
+          </div>
 
-        <label className="field">
-          <span>Email</span>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="alex@example.com"
-          />
-        </label>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <Input
+              type="text"
+              label="Full Name"
+              labelPlacement="outside"
+              placeholder="Alex Morgan"
+              variant="bordered"
+              isRequired
+              value={name}
+              onValueChange={setName}
+              startContent={<UserIcon className="w-4 h-4 text-default-400" />}
+            />
 
-        <label className="field">
-          <span>Password (min 6 chars)</span>
-          <input
-            type="password"
-            required
-            minLength={6}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </label>
+            <Input
+              type="email"
+              label="Email"
+              labelPlacement="outside"
+              placeholder="alex@example.com"
+              variant="bordered"
+              isRequired
+              value={email}
+              onValueChange={setEmail}
+              startContent={<Mail className="w-4 h-4 text-default-400" />}
+            />
 
-        {error && <p className="error-msg">{error}</p>}
+            <Input
+              type={showPassword ? 'text' : 'password'}
+              label="Password"
+              labelPlacement="outside"
+              placeholder="At least 6 characters"
+              variant="bordered"
+              isRequired
+              minLength={6}
+              value={password}
+              onValueChange={setPassword}
+              startContent={<Lock className="w-4 h-4 text-default-400" />}
+              endContent={
+                <button
+                  type="button"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="text-default-400 hover:text-foreground cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              }
+            />
 
-        <button type="submit" className="btn full-width" disabled={loading}>
-          {loading ? 'Creating...' : 'Register'}
-        </button>
-      </form>
+            {error && (
+              <p role="alert" className="text-sm text-danger font-medium">
+                {error}
+              </p>
+            )}
 
-      <p className="muted" style={{ marginTop: 14 }}>
-        Already have an account?{' '}
-        <Link to={`/login${nextPath !== '/' ? `?next=${encodeURIComponent(nextPath)}` : ''}`}>
-          Log in
-        </Link>
-      </p>
+            <Button
+              type="submit"
+              color="primary"
+              size="lg"
+              radius="full"
+              className="w-full font-semibold"
+              isLoading={loading}
+            >
+              {loading ? 'Creating account...' : 'Create Account'}
+            </Button>
+          </form>
+
+          <p className="text-center text-sm text-default-600">
+            Already have an account?{' '}
+            <RouterLink
+              to={`/login${nextPath !== '/' ? `?next=${encodeURIComponent(nextPath)}` : ''}`}
+              className="text-primary font-semibold hover:underline"
+            >
+              Log in
+            </RouterLink>
+          </p>
+        </CardBody>
+      </Card>
     </div>
   );
 }
