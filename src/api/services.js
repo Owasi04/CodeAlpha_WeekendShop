@@ -15,8 +15,18 @@ export const productsApi = {
   },
 
   async getById(id) {
-    const { data } = await apiClient.get(`/products/${id}`);
-    return data;
+    try {
+      const { data } = await apiClient.get(`/products/${id}`);
+      return data;
+    } catch (err) {
+      if (err.status === 404) {
+        const { data: list } = await apiClient.get('/products');
+        const items = Array.isArray(list) ? list : list?.data || [];
+        const match = items.find((p) => p._id === id || p.slug === id);
+        if (match) return match;
+      }
+      throw err;
+    }
   }
 };
 

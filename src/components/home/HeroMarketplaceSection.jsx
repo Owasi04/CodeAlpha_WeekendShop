@@ -167,9 +167,9 @@ export default function HeroMarketplaceSection({ categories, products, loading }
             {products[slideIdx] ? (
               <RouterLink
                 to={`/product/${products[slideIdx]._id}`}
-                className="group w-full max-w-[210px] rounded-xl bg-white text-slate-900 p-3 shadow-lg hover:scale-[1.02] transition-transform"
+                className="group w-full max-w-[210px] rounded-xl bg-content1 text-foreground border border-divider p-3 shadow-lg hover:scale-[1.02] transition-transform"
               >
-                <div className="relative bg-slate-100 rounded-lg p-2 mb-2">
+                <div className="relative bg-content2 rounded-lg p-2 mb-2">
                   <Image
                     src={products[slideIdx].image}
                     alt={products[slideIdx].name}
@@ -183,10 +183,10 @@ export default function HeroMarketplaceSection({ categories, products, loading }
                     </span>
                   )}
                 </div>
-                <p className="text-xs font-semibold line-clamp-1 group-hover:text-[#D14300]">
+                <p className="text-xs font-semibold line-clamp-1 group-hover:text-primary">
                   {products[slideIdx].name}
                 </p>
-                <p className="text-sm font-bold text-[#D14300] tabular-nums mt-0.5">
+                <p className="text-sm font-bold text-[#D14300] dark:text-[#FF6B2B] tabular-nums mt-0.5">
                   ${Number(products[slideIdx].price).toFixed(2)}
                 </p>
               </RouterLink>
@@ -319,7 +319,7 @@ export default function HeroMarketplaceSection({ categories, products, loading }
         </div>
 
         {/* Deal of the Day Spotlight */}
-        <div className="flex-1 bg-content1 border border-divider rounded-xl p-4 flex flex-col justify-between gap-2">
+        <div className="flex-1 bg-content1 border border-divider rounded-xl p-4 flex flex-col justify-start gap-3">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#D14300] dark:text-[#FF6B2B]">
               <Flame className="w-3.5 h-3.5" /> Deal of the Day
@@ -336,13 +336,13 @@ export default function HeroMarketplaceSection({ categories, products, loading }
           ) : (
             <RouterLink
               to={`/product/${heroSpotlight._id}`}
-              className="group flex items-center gap-3 p-2 rounded-lg bg-content2/70 hover:bg-content2 transition-colors"
+              className="group flex-1 flex items-center gap-3 p-2.5 rounded-lg bg-content2/70 hover:bg-content2 transition-colors"
             >
               <Image
                 src={heroSpotlight.image}
                 alt={heroSpotlight.name}
                 radius="md"
-                className="w-20 h-20 object-contain bg-white rounded-md p-1 shrink-0"
+                className="w-20 h-20 object-contain bg-content1 rounded-md p-1 shrink-0 border border-divider/60"
               />
               <div className="min-w-0 space-y-1">
                 <p className="text-xs font-semibold text-foreground line-clamp-2 group-hover:text-primary transition-colors">
