@@ -3,41 +3,15 @@ import { Link as RouterLink } from "react-router-dom";
 import { Button, Card, CardBody, Skeleton } from "@heroui/react";
 import {
   ArrowRight,
-  BadgeCheck,
   RefreshCw,
-  RotateCcw,
-  ShieldCheck,
-  Truck,
 } from "lucide-react";
 import { productsApi } from "../api/services";
 import ProductCard from "../components/ProductCard";
 import CategoryTilesAndQuad from "../components/home/CategoryTilesAndQuad";
 import FlashDealsSection from "../components/home/FlashDealsSection";
-import HeroMarketplaceSection from "../components/home/HeroMarketplaceSection";
+import HeroMarketplaceSection from "../components/home/HeroBanner";
+import { TrustStrip } from "../components/home/TrustStrip";
 import { formatCategoryLabel } from "../utils/marketplace";
-
-const TRUST_PILLARS = [
-  {
-    icon: Truck,
-    title: "Free Delivery Over $50",
-    desc: "Same-day dispatch on orders before 2 PM",
-  },
-  {
-    icon: BadgeCheck,
-    title: "Verified Quality",
-    desc: "Curated & inspected everyday products",
-  },
-  {
-    icon: RotateCcw,
-    title: "Easy 30-Day Returns",
-    desc: "Hassle-free cancellation & return policy",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Buyer Protection",
-    desc: "Secure checkout & transparent order tracking",
-  },
-];
 
 export default function Home() {
   const [products, setProducts] = useState([]);
@@ -87,7 +61,7 @@ export default function Home() {
 
   return (
     <div className="space-y-6 pb-8">
-      {/* Above-the-Fold 3-Zone Marketplace Hero */}
+      {/* Hero Banner */}
       <HeroMarketplaceSection
         categories={categories}
         products={products}
@@ -95,29 +69,7 @@ export default function Home() {
       />
 
       {/* Marketplace Value & Trust Strip */}
-      <section
-        aria-label="Marketplace guarantees"
-        className="grid grid-cols-2 lg:grid-cols-4 gap-3 bg-content1 border border-divider rounded-xl p-3.5 sm:px-5"
-      >
-        {TRUST_PILLARS.map((pillar) => {
-          const Icon = pillar.icon;
-          return (
-            <div key={pillar.title} className="flex items-center gap-3">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0">
-                <Icon className="w-4 h-4" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-bold text-foreground truncate">
-                  {pillar.title}
-                </p>
-                <p className="text-[11px] text-default-500 truncate">
-                  {pillar.desc}
-                </p>
-              </div>
-            </div>
-          );
-        })}
-      </section>
+      {/* <TrustStrip /> */}
 
       {/* Flash Deals Row with Countdown */}
       {!error && <FlashDealsSection products={products} loading={loading} />}
@@ -132,7 +84,7 @@ export default function Home() {
       )}
 
       {/* Just For You / Marketplace Product Feed */}
-      <section aria-labelledby="just-for-you-heading" className="space-y-4">
+      <section aria-labelledby="just-for-you-heading" className="space-y-4 m-5">
         <div className="bg-content1 border border-divider rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h2

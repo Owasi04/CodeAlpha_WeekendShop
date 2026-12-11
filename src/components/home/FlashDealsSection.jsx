@@ -44,7 +44,7 @@ export default function FlashDealsSection({ products, loading }) {
     <section
       id="flash-deals"
       aria-labelledby="flash-deals-heading"
-      className="bg-content1 border border-divider rounded-xl overflow-hidden"
+      className="bg-content1 border border-divider rounded-xl overflow-hidden m-5"
     >
       {/* Header Strip */}
       <div className="px-4 sm:px-5 py-3.5 border-b border-divider flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#FFF4ED] to-transparent dark:from-[#431407]/40">

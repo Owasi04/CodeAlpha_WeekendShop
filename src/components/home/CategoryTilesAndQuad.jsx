@@ -37,7 +37,7 @@ const QUAD_CARDS = [
 
 export default function CategoryTilesAndQuad({ categories, products, loading }) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 m-5">
       {/* Daraz/AliExpress Style Category Icon Tiles */}
       <section aria-labelledby="categories-heading" className="bg-content1 border border-divider rounded-xl p-4 sm:p-5 space-y-3.5">
         <div className="flex items-center justify-between">

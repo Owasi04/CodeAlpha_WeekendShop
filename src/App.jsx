@@ -36,7 +36,7 @@ function RootLayout() {
     <HeroUIProvider navigate={navigate} useHref={useHref}>
       <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors">
         <Navbar />
-        <main className="flex-1 w-full mx-auto px-3 sm:px-5 lg:px-6 pt-4 sm:pt-5">
+        <main className="">
           <Outlet />
         </main>
         <Footer />
