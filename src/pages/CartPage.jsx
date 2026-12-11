@@ -89,7 +89,20 @@ export default function CartPage() {
       setNote('');
       notify(`Order #${order._id.slice(-6).toUpperCase()} placed!`);
     } catch (err) {
-      setError(err.message);
+      if (err.code === 'PRODUCT_MISSING' && Array.isArray(err.details?.missingProductIds)) {
+        const missingSet = new Set(err.details.missingProductIds);
+        const removedNames = cart.filter((item) => missingSet.has(item._id)).map((item) => item.name);
+        for (const id of missingSet) {
+          removeFromCart(id);
+        }
+        const msg = removedNames.length
+          ? `Removed unavailable item(s) from your cart: ${removedNames.join(', ')}.`
+          : err.message;
+        setError(msg);
+        notify(msg, 'danger');
+      } else {
+        setError(err.message);
+      }
     } finally {
       setSubmitting(false);
     }

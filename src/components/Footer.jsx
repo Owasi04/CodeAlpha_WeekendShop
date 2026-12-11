@@ -11,9 +11,6 @@ export default function Footer() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
-  function handleBackToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
 
   function handleSubscribe(e) {
     e.preventDefault();
@@ -29,15 +26,6 @@ export default function Footer() {
 
   return (
     <footer className="mt-14 text-slate-200">
-      {/* Amazon-inspired Back to Top Strip */}
-      <button
-        type="button"
-        onClick={handleBackToTop}
-        className="w-full bg-[#37475A] hover:bg-[#485769] text-white text-xs font-semibold py-3 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-      >
-        <ArrowUp className="w-3.5 h-3.5" />
-        Back to top
-      </button>
 
       {/* Main Directory */}
       <div className="bg-[#232F3E] border-b border-white/10">

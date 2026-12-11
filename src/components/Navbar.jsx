@@ -171,12 +171,12 @@ export default function Navbar() {
                 <Menu className="w-5 h-5" />
               )}
             </button>
-
+              {/* logo */}
             <RouterLink
               to="/"
               className="flex items-center gap-2 text-white hover:opacity-95 transition-opacity pr-1"
             >
-              <img className='h-40 w-full bg-blend-multiply' src='./images/unlexpress.png'/>
+              <img className='h-10 w-full p-1' src='./images/logo.png'/>
   
             </RouterLink>
 

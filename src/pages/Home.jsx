@@ -1,54 +1,63 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
-import { Button, Card, CardBody, Skeleton } from '@heroui/react';
-import { ArrowRight, BadgeCheck, RefreshCw, RotateCcw, ShieldCheck, Truck } from 'lucide-react';
-import { productsApi } from '../api/services';
-import ProductCard from '../components/ProductCard';
-import CategoryTilesAndQuad from '../components/home/CategoryTilesAndQuad';
-import FlashDealsSection from '../components/home/FlashDealsSection';
-import HeroMarketplaceSection from '../components/home/HeroMarketplaceSection';
-import { formatCategoryLabel } from '../utils/marketplace';
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link as RouterLink } from "react-router-dom";
+import { Button, Card, CardBody, Skeleton } from "@heroui/react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  RefreshCw,
+  RotateCcw,
+  ShieldCheck,
+  Truck,
+} from "lucide-react";
+import { productsApi } from "../api/services";
+import ProductCard from "../components/ProductCard";
+import CategoryTilesAndQuad from "../components/home/CategoryTilesAndQuad";
+import FlashDealsSection from "../components/home/FlashDealsSection";
+import HeroMarketplaceSection from "../components/home/HeroMarketplaceSection";
+import { formatCategoryLabel } from "../utils/marketplace";
 
 const TRUST_PILLARS = [
   {
     icon: Truck,
-    title: 'Free Delivery Over $50',
-    desc: 'Same-day dispatch on orders before 2 PM'
+    title: "Free Delivery Over $50",
+    desc: "Same-day dispatch on orders before 2 PM",
   },
   {
     icon: BadgeCheck,
-    title: 'Verified Quality',
-    desc: 'Curated & inspected everyday products'
+    title: "Verified Quality",
+    desc: "Curated & inspected everyday products",
   },
   {
     icon: RotateCcw,
-    title: 'Easy 30-Day Returns',
-    desc: 'Hassle-free cancellation & return policy'
+    title: "Easy 30-Day Returns",
+    desc: "Hassle-free cancellation & return policy",
   },
   {
     icon: ShieldCheck,
-    title: 'Buyer Protection',
-    desc: 'Secure checkout & transparent order tracking'
-  }
+    title: "Buyer Protection",
+    desc: "Secure checkout & transparent order tracking",
+  },
 ];
 
 export default function Home() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [activeCategory, setActiveCategory] = useState('All');
+  const [error, setError] = useState("");
+  const [activeCategory, setActiveCategory] = useState("All");
   const [visibleCount, setVisibleCount] = useState(10);
 
   const loadMarketplace = useCallback(async () => {
     setLoading(true);
-    setError('');
+    setError("");
     try {
       const [productsRes, catsRes] = await Promise.all([
-        productsApi.list({ sort: 'featured' }),
-        productsApi.categories()
+        productsApi.list({ sort: "featured" }),
+        productsApi.categories(),
       ]);
-      setProducts(Array.isArray(productsRes) ? productsRes : productsRes.data || []);
+      setProducts(
+        Array.isArray(productsRes) ? productsRes : productsRes.data || [],
+      );
       setCategories(Array.isArray(catsRes) ? catsRes : []);
     } catch (err) {
       setError(err.message);
@@ -62,13 +71,13 @@ export default function Home() {
   }, [loadMarketplace]);
 
   const filterTabs = useMemo(() => {
-    return ['All', ...categories.map((c) => c.name)];
+    return ["All", ...categories.map((c) => c.name)];
   }, [categories]);
 
   const filteredProducts = useMemo(() => {
-    if (activeCategory === 'All') return products;
+    if (activeCategory === "All") return products;
     return products.filter(
-      (p) => (p.category || '').toLowerCase() === activeCategory.toLowerCase()
+      (p) => (p.category || "").toLowerCase() === activeCategory.toLowerCase(),
     );
   }, [products, activeCategory]);
 
@@ -79,7 +88,11 @@ export default function Home() {
   return (
     <div className="space-y-6 pb-8">
       {/* Above-the-Fold 3-Zone Marketplace Hero */}
-      <HeroMarketplaceSection categories={categories} products={products} loading={loading} />
+      <HeroMarketplaceSection
+        categories={categories}
+        products={products}
+        loading={loading}
+      />
 
       {/* Marketplace Value & Trust Strip */}
       <section
@@ -94,8 +107,12 @@ export default function Home() {
                 <Icon className="w-4 h-4" />
               </span>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-bold text-foreground truncate">{pillar.title}</p>
-                <p className="text-[11px] text-default-500 truncate">{pillar.desc}</p>
+                <p className="text-xs sm:text-sm font-bold text-foreground truncate">
+                  {pillar.title}
+                </p>
+                <p className="text-[11px] text-default-500 truncate">
+                  {pillar.desc}
+                </p>
               </div>
             </div>
           );
@@ -107,14 +124,21 @@ export default function Home() {
 
       {/* Category Icon Grid + Amazon-Style 4-Box Quad */}
       {!error && (
-        <CategoryTilesAndQuad categories={categories} products={products} loading={loading} />
+        <CategoryTilesAndQuad
+          categories={categories}
+          products={products}
+          loading={loading}
+        />
       )}
 
       {/* Just For You / Marketplace Product Feed */}
       <section aria-labelledby="just-for-you-heading" className="space-y-4">
         <div className="bg-content1 border border-divider rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h2 id="just-for-you-heading" className="text-lg sm:text-xl font-extrabold text-foreground">
+            <h2
+              id="just-for-you-heading"
+              className="text-lg sm:text-xl font-extrabold text-foreground"
+            >
               Just For You
             </h2>
             <p className="text-xs text-default-500">
@@ -130,15 +154,15 @@ export default function Home() {
                   key={cat}
                   size="sm"
                   radius="full"
-                  variant={isSelected ? 'solid' : 'flat'}
-                  color={isSelected ? 'primary' : 'default'}
+                  variant={isSelected ? "solid" : "flat"}
+                  color={isSelected ? "primary" : "default"}
                   onPress={() => {
                     setActiveCategory(cat);
                     setVisibleCount(10);
                   }}
                   className="font-semibold capitalize shrink-0 h-8 text-xs"
                 >
-                  {cat === 'All' ? 'All Items' : formatCategoryLabel(cat)}
+                  {cat === "All" ? "All Items" : formatCategoryLabel(cat)}
                 </Button>
               );
             })}
@@ -159,11 +183,18 @@ export default function Home() {
             ))}
           </div>
         ) : error ? (
-          <Card shadow="none" className="border border-danger-200 bg-danger-50 dark:bg-danger-900/20">
+          <Card
+            shadow="none"
+            className="border border-danger-200 bg-danger-50 dark:bg-danger-900/20"
+          >
             <CardBody className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6">
               <div>
-                <h3 className="font-bold text-danger">Could not load marketplace catalog</h3>
-                <p className="text-sm text-danger-700 dark:text-danger-300">{error}</p>
+                <h3 className="font-bold text-danger">
+                  Could not load marketplace catalog
+                </h3>
+                <p className="text-sm text-danger-700 dark:text-danger-300">
+                  {error}
+                </p>
               </div>
               <Button
                 color="danger"
@@ -192,7 +223,7 @@ export default function Home() {
                   className="font-bold px-6"
                   onPress={() => setVisibleCount((c) => c + 10)}
                 >
-                  Load More ({filteredProducts.length - visibleCount} remaining)
+                  Load More
                 </Button>
               )}
               <Button
