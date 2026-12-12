@@ -148,7 +148,7 @@ export default function AccountPage() {
               startContent={<Package className="w-4 h-4" />}
               onPress={openOrders}
             >
-              Open Modal
+              Open Orders
             </Button>
           </CardBody>
         </Card>
